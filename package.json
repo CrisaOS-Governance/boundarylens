@@ -1,0 +1,23 @@
+{
+  "name": "crisaos-boundarylens",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Evidence-calibrated AI output auditor: certainty shall never exceed supporting evidence.",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "verify:live": "node scripts/live-smoke-test.mjs",
+    "test": "node tests/run-tests.mjs && node tests/run-model-tests.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "openai": "^5.12.2"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

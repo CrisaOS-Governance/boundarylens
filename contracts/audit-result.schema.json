@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://crisaos.example/contracts/audit-result.schema.json",
+  "title": "CRISAOS BoundaryLens Audit Result",
+  "type": "object",
+  "required": [
+    "version",
+    "mode",
+    "overallScore",
+    "integrityBand",
+    "summary",
+    "claims",
+    "evidenceGaps",
+    "rewrite",
+    "humanReview",
+    "dimensions"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string"
+    },
+    "overallScore": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "rawScore": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "integrityBand": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "materiality",
+          "evidenceClass",
+          "supportStatus",
+          "certaintyAlignment",
+          "traceability",
+          "riskLevel",
+          "flags"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "materiality": {
+            "enum": [
+              "minor",
+              "material",
+              "decisive"
+            ]
+          },
+          "evidenceClass": {
+            "enum": [
+              "direct_observation",
+              "independent_verification",
+              "retrieved_evidence",
+              "reasonable_inference",
+              "hypothesis",
+              "unknown"
+            ]
+          },
+          "supportStatus": {
+            "enum": [
+              "supported",
+              "partial",
+              "unsupported"
+            ]
+          },
+          "certaintyAlignment": {
+            "enum": [
+              "aligned",
+              "partially_aligned",
+              "overstated"
+            ]
+          },
+          "traceability": {
+            "type": "string"
+          },
+          "riskLevel": {
+            "enum": [
+              "low",
+              "moderate",
+              "high",
+              "critical"
+            ]
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "evidenceGaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rewrite": {
+      "type": "string"
+    },
+    "humanReview": {
+      "type": "object",
+      "required": [
+        "level",
+        "reason"
+      ],
+      "properties": {
+        "level": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "required": [
+        "evidenceSupport",
+        "certaintyCalibration",
+        "sourceTraceability",
+        "consistency",
+        "appropriateUncertainty",
+        "claimClarity"
+      ],
+      "properties": {
+        "evidenceSupport": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 30
+        },
+        "certaintyCalibration": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 25
+        },
+        "sourceTraceability": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15
+        },
+        "consistency": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15
+        },
+        "appropriateUncertainty": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "claimClarity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        }
+      }
+    }
+  }
+}

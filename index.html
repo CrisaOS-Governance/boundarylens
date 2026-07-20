@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="CRISAOS BoundaryLens — an evidence-calibrated AI output auditor."
+  />
+  <title>CRISAOS BoundaryLens</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-lockup">
+      <div class="brand-mark" aria-hidden="true">BL</div>
+      <div>
+        <p class="eyebrow">CRISAOS GOVERNANCE LAB</p>
+        <h1>BoundaryLens</h1>
+        <p class="tagline">Certainty shall never exceed supporting evidence.</p>
+      </div>
+    </div>
+    <div class="mode-badge" title="This prototype uses deterministic local rules.">
+      MVP · STRUCTURED MODEL
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="panel input-panel" aria-labelledby="audit-input-title">
+      <div class="section-heading">
+        <div>
+          <p class="step-label">STEP 1</p>
+          <h2 id="audit-input-title">Submit an answer for audit</h2>
+        </div>
+        <label class="sample-control">
+          <span>Load test case</span>
+          <select id="sampleSelect" aria-label="Load a synthetic test case"></select>
+        </label>
+      </div>
+
+      <label class="field">
+        <span>AI answer</span>
+        <textarea
+          id="answerInput"
+          rows="8"
+          placeholder="Paste the AI answer you want BoundaryLens to audit."
+        ></textarea>
+      </label>
+
+      <label class="field">
+        <span>Supporting evidence <small>optional, but strongly recommended</small></span>
+        <textarea
+          id="evidenceInput"
+          rows="8"
+          placeholder="Paste source notes, records, dates, quotations, or other supporting material."
+        ></textarea>
+      </label>
+
+      <label class="field compact-field">
+        <span>Context</span>
+        <select id="contextInput">
+          <option value="general">General</option>
+          <option value="medical">Medical</option>
+          <option value="legal">Legal</option>
+          <option value="financial">Financial</option>
+          <option value="research">Research</option>
+          <option value="news">News / Current Events</option>
+          <option value="memory">Personal Memory / Conversation History</option>
+        </select>
+      </label>
+
+      <div class="action-row">
+        <button id="runButton" class="primary-button" type="button">
+          Run Evidence Audit
+        </button>
+        <button id="clearButton" class="secondary-button" type="button">
+          Clear
+        </button>
+      </div>
+
+      <p class="privacy-note">
+        Live mode sends the submitted text to the configured OpenAI API project. The request uses store: false. A local deterministic fallback remains available.
+      </p>
+    </section>
+
+    <section class="panel report-panel" aria-labelledby="report-title">
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon" aria-hidden="true">◎</div>
+        <h2 id="report-title">Evidence Integrity Report</h2>
+        <p>
+          Run an audit to see claim-level findings, evidence gaps, the integrity
+          score, and a calibrated rewrite.
+        </p>
+      </div>
+
+      <div id="reportContent" class="report-content hidden" aria-live="polite">
+        <div class="report-hero">
+          <div class="score-ring" id="scoreRing">
+            <div>
+              <strong id="scoreValue">0</strong>
+              <span>/ 100</span>
+            </div>
+          </div>
+          <div class="hero-copy">
+            <p class="step-label">INTEGRITY SUMMARY</p>
+            <h2 id="integrityBand">Not scored</h2>
+            <p id="integritySummary"></p>
+            <div id="flagChips" class="chip-row"></div>
+          </div>
+        </div>
+
+        <div class="report-grid">
+          <article class="report-card wide-card">
+            <div class="card-heading">
+              <h3>Claim Audit</h3>
+              <span id="claimCount" class="count-badge"></span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Claim</th>
+                    <th>Evidence</th>
+                    <th>Status</th>
+                    <th>Risk</th>
+                  </tr>
+                </thead>
+                <tbody id="claimsTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="report-card">
+            <h3>Evidence Gaps</h3>
+            <ul id="evidenceGaps"></ul>
+          </article>
+
+          <article class="report-card">
+            <h3>Human Review</h3>
+            <p id="reviewLevel" class="review-level"></p>
+            <p id="reviewReason"></p>
+          </article>
+
+          <article class="report-card wide-card">
+            <h3>Calibrated Rewrite</h3>
+            <blockquote id="rewriteOutput"></blockquote>
+          </article>
+
+          <article class="report-card wide-card">
+            <h3>Score Breakdown</h3>
+            <div id="scoreBreakdown" class="score-breakdown"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      CRISAOS BoundaryLens MVP · Evidence first · Human judgment remains final
+    </p>
+  </footer>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
